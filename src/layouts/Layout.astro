@@ -1,0 +1,74 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+}
+
+const {
+  title,
+  description = "The Weenie Works - Individuelle Sticker und Druckprodukte. Entdecke einzigartige Dackel-Designs und mehr in unserem offiziellen Shop oder auf Etsy.",
+  canonical
+} = Astro.props;
+
+const siteUrl = "https://weenie.works";
+const ogImage = `${siteUrl}/og-image.jpg`;
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Primary Meta Tags -->
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <meta name="author" content="The Weenie Works" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Canonical URL -->
+    {canonical && <link rel="canonical" href={canonical} />}
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:site_name" content="The Weenie Works" />
+    <meta property="og:locale" content="de_DE" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={siteUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Additional SEO -->
+    <meta name="theme-color" content="#4F46E5" />
+    <meta name="keywords" content="Sticker, Aufkleber, Druckprodukte, Dackel, Wiener Hund, individuelle Designs, einzigartige Geschenke, Etsy Shop, The Weenie Works" />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "The Weenie Works",
+      "url": siteUrl,
+      "logo": `${siteUrl}/favicon.svg`,
+      "description": description,
+      "sameAs": [
+        "https://theweenieworks.etsy.com",
+        "https://shop.weenie.works"
+      ]
+    })} />
+  </head>
+  <body class="min-h-screen bg-gray-50 flex flex-col">
+    <slot />
+  </body>
+</html>

@@ -1,16 +1,128 @@
 ---
-
+import Layout from '../layouts/Layout.astro';
+import weenieworksLogo from '../assets/weenieworks-logo.svg';
+import etsyLogo from '../assets/etsy-logo.svg';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="The Weenie Works - Wähle deinen Shop" canonical="https://weenie.works">
+  <main class="flex-1 flex flex-col items-center justify-center px-4 py-12">
+    <!-- Hero Section -->
+    <div class="text-center mb-12 animate-fade-in">
+      <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-900 mb-4 tracking-tight">
+        The Weenie Works
+      </h1>
+      <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto">
+        Individuelle Sticker und Druckprodukte mit Liebe gestaltet. Wähle deinen bevorzugten Shop, um unsere einzigartigen Designs zu entdecken.
+      </p>
+    </div>
+
+    <!-- Shop Buttons Container -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 w-full max-w-4xl animate-fade-in-up">
+      <!-- Weenie Works Shop Button -->
+      <a
+        href="https://shop.weenie.works"
+        class="group relative bg-white border border-gray-200 rounded-2xl p-8 md:p-12 flex flex-col items-center justify-center shadow-sm transition-all duration-500 hover:shadow-xl hover:border-indigo-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+        aria-label="Besuche den offiziellen The Weenie Works Shop"
+      >
+        <!-- Logo Container -->
+        <div class="relative w-48 h-48 md:w-56 md:h-56 mb-6 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-2">
+          <img
+            src={weenieworksLogo.src}
+            alt="The Weenie Works Logo"
+            class="w-full h-full object-contain"
+            loading="eager"
+          />
+        </div>
+
+        <!-- Text -->
+        <h2 class="text-xl md:text-2xl font-bold text-gray-900 mb-2 transition-colors duration-300 group-hover:text-indigo-600">
+          Offizieller Shop
+        </h2>
+        <p class="text-gray-500 text-sm md:text-base text-center transition-colors duration-300 group-hover:text-gray-700">
+          shop.weenie.works
+        </p>
+
+        <!-- Arrow Indicator -->
+        <div class="mt-4 flex items-center gap-2 text-indigo-600 opacity-0 transform translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+          <span class="text-sm font-medium">Shop besuchen</span>
+          <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </div>
+      </a>
+
+      <!-- Etsy Shop Button -->
+      <a
+        href="https://theweenieworks.etsy.com"
+        class="group relative bg-white border border-gray-200 rounded-2xl p-8 md:p-12 flex flex-col items-center justify-center shadow-sm transition-all duration-500 hover:shadow-xl hover:border-orange-300 hover:scale-105 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2"
+        aria-label="Besuche den The Weenie Works Etsy Shop"
+      >
+        <!-- Logo Container -->
+        <div class="relative w-48 h-48 md:w-56 md:h-56 mb-6 flex items-center justify-center transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-2">
+          <img
+            src={etsyLogo.src}
+            alt="Etsy Logo"
+            class="w-full h-auto max-h-24 object-contain"
+            loading="eager"
+          />
+        </div>
+
+        <!-- Text -->
+        <h2 class="text-xl md:text-2xl font-bold text-gray-900 mb-2 transition-colors duration-300 group-hover:text-orange-600">
+          Etsy Shop
+        </h2>
+        <p class="text-gray-500 text-sm md:text-base text-center transition-colors duration-300 group-hover:text-gray-700">
+          theweenieworks.etsy.com
+        </p>
+
+        <!-- Arrow Indicator -->
+        <div class="mt-4 flex items-center gap-2 text-orange-600 opacity-0 transform translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+          <span class="text-sm font-medium">Shop besuchen</span>
+          <svg class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </div>
+      </a>
+    </div>
+
+    <!-- Legal Links -->
+    <div class="mt-12 flex flex-wrap justify-center gap-4 text-sm text-gray-400">
+      <a href="https://shop.weenie.works/impressum" class="hover:text-gray-600 transition-colors duration-200">Impressum</a>
+      <span class="text-gray-300">|</span>
+      <a href="https://shop.weenie.works/datenschutz" class="hover:text-gray-600 transition-colors duration-200">Datenschutz</a>
+      <span class="text-gray-300">|</span>
+      <a href="https://shop.weenie.works/agb" class="hover:text-gray-600 transition-colors duration-200">AGB</a>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.8s ease-out 0.3s forwards;
+    opacity: 0;
+  }
+</style>
